@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash scripts/dev_setup.sh >> \"${CLAUDE_PROJECT_DIR:-.}/.zenith_session_setup.log\" 2>&1 || true"
+          }
+        ]
+      }
+    ]
+  }
+}

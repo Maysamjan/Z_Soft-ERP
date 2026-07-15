@@ -69,6 +69,66 @@ class LicenseService:
             return None
         return max(0, (info.expires_at - _now()).days)
 
+    # -- enforcement -----------------------------------------------------
+    GRACE_DAYS = 7
+
+    def is_read_only(self, session: Session) -> bool:
+        """After expiry + grace period the app becomes read-only, not dead."""
+        info = self.current(session)
+        if info is None or info.expires_at is None:
+            return False
+        from datetime import timedelta
+
+        return _now() > info.expires_at + timedelta(days=self.GRACE_DAYS)
+
+    def enforce_user_limit(self, session: Session) -> None:
+        from zenith.core.models.auth import User
+
+        info = self.current(session)
+        if info is None:
+            return
+        active_users = session.query(User).filter(
+            User.is_deleted.is_(False), User.is_active.is_(True)
+        ).count()
+        if active_users >= info.max_users:
+            raise LicenseError(
+                f"Licence allows a maximum of {info.max_users} users."
+            )
+
+    def enforce_branch_limit(self, session: Session) -> None:
+        from zenith.core.models.organization import Branch
+
+        info = self.current(session)
+        if info is None:
+            return
+        branches = session.query(Branch).filter(Branch.is_deleted.is_(False)).count()
+        if branches >= info.max_branches:
+            raise LicenseError(
+                f"Licence allows a maximum of {info.max_branches} branches."
+            )
+
+    def enforce_profile(self, session: Session, profile_code: str) -> None:
+        info = self.current(session)
+        if info and info.allowed_profile and info.allowed_profile != profile_code:
+            raise LicenseError(
+                f"Licence is bound to profile '{info.allowed_profile}', not '{profile_code}'."
+            )
+
+    def status_summary(self, session: Session) -> dict:
+        info = self.current(session)
+        if info is None:
+            return {"type": "NONE", "valid": False, "status": "No licence"}
+        return {
+            "type": info.license_type,
+            "valid": self.is_valid(session),
+            "read_only": self.is_read_only(session),
+            "expires_at": info.expires_at.isoformat() if info.expires_at else None,
+            "days_remaining": self.days_remaining(session),
+            "max_users": info.max_users,
+            "max_branches": info.max_branches,
+            "allowed_profile": info.allowed_profile,
+        }
+
     def apply_full_license(
         self, session: Session, *, license_key: str, profile_code: str,
         max_users: int = 10, max_branches: int = 5,

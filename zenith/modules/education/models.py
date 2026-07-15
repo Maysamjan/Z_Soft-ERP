@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from datetime import date
 
-from sqlalchemy import Boolean, Date, ForeignKey, Integer, String
+from sqlalchemy import Boolean, Date, ForeignKey, Integer, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from zenith.core.database.base import Base, Money, TimestampMixin
@@ -40,6 +40,10 @@ class AcademicClass(Base, TimestampMixin):
 
 class Enrollment(Base, TimestampMixin):
     __tablename__ = "enrollments"
+    __table_args__ = (
+        # A student cannot be enrolled in the same class twice.
+        UniqueConstraint("student_party_id", "class_id", name="uq_enrollment"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     student_party_id: Mapped[int] = mapped_column(

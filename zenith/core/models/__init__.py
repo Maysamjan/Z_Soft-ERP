@@ -39,6 +39,7 @@ from zenith.core.models.finance import (
     Payment,
 )
 from zenith.core.models.inventory import StockTransaction, Warehouse
+from zenith.core.models.serialization import SerialUnit
 from zenith.core.models.organization import Branch, Business
 from zenith.core.models.parties import (
     Party,
@@ -99,6 +100,7 @@ __all__ = [
     # inventory
     "Warehouse",
     "StockTransaction",
+    "SerialUnit",
     # documents
     "DocumentType",
     "DocumentStatus",

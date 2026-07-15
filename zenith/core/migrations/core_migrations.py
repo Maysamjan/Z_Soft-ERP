@@ -53,6 +53,7 @@ CORE_TABLE_NAMES: frozenset[str] = frozenset(
         "item_attributes",
         "warehouses",
         "stock_transactions",
+        "serial_units",
         "document_types",
         "document_statuses",
         "documents",

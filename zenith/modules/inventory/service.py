@@ -127,3 +127,60 @@ class InventoryService:
                 f"Insufficient stock for '{item_name}': "
                 f"have {available}, need {requested}."
             )
+
+    # -- batch / expiry (grocery, supermarket, wholesale) ---------------
+    def batch_balances(
+        self, session: Session, item_id: int, warehouse_id: int | None = None
+    ) -> list[dict]:
+        """Return per-batch balances, ordered First-Expire-First-Out."""
+        stmt = select(StockTransaction).where(StockTransaction.item_id == item_id)
+        if warehouse_id is not None:
+            stmt = stmt.where(StockTransaction.warehouse_id == warehouse_id)
+        balances: dict[tuple, dict] = {}
+        for txn in session.execute(stmt).scalars():
+            key = (txn.batch_number, txn.expiry_date)
+            entry = balances.setdefault(
+                key,
+                {"batch_number": txn.batch_number, "expiry_date": txn.expiry_date,
+                 "quantity": money(0)},
+            )
+            entry["quantity"] += money(txn.quantity)
+        result = [b for b in balances.values() if b["quantity"] != 0]
+        # FEFO: earliest expiry first; batches without expiry go last.
+        result.sort(key=lambda b: (b["expiry_date"] is None, b["expiry_date"] or date.max))
+        return result
+
+    def fefo_pick(
+        self, session: Session, item_id: int, quantity: Decimal | int | str,
+        warehouse_id: int | None = None,
+    ) -> list[dict]:
+        """Suggest which batches to draw ``quantity`` from, First-Expire-First-Out."""
+        needed = money(quantity)
+        picks: list[dict] = []
+        for batch in self.batch_balances(session, item_id, warehouse_id):
+            if needed <= 0:
+                break
+            take = min(batch["quantity"], needed)
+            if take > 0:
+                picks.append({**batch, "take": take})
+                needed -= take
+        if needed > 0:
+            raise ValidationError("Insufficient batched stock to fulfil the quantity.")
+        return picks
+
+    def expiring_items(
+        self, session: Session, within_days: int = 30
+    ) -> list[dict]:
+        """Batches expiring within ``within_days`` that still have stock."""
+        from datetime import timedelta
+
+        from zenith.core.models.catalog import Item
+
+        cutoff = date.today() + timedelta(days=within_days)
+        result: list[dict] = []
+        for item in session.execute(select(Item)).scalars():
+            for batch in self.batch_balances(session, item.id):
+                if batch["expiry_date"] and batch["expiry_date"] <= cutoff and batch["quantity"] > 0:
+                    result.append({"item_id": item.id, "item_name": item.name, **batch})
+        result.sort(key=lambda b: b["expiry_date"])
+        return result

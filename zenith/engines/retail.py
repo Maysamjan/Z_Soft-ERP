@@ -72,6 +72,50 @@ class RetailEngine:
             )
         return doc
 
+    def sale_return(
+        self,
+        session: Session,
+        ctx: SecurityContext,
+        *,
+        customer_id: int | None,
+        lines: list[LineInput],
+        original_document_id: int | None = None,
+        warehouse_id: int | None = None,
+        approve: bool = True,
+    ) -> Document:
+        """Return sold goods: stock comes back in, customer is credited."""
+        doc = self.documents.create_document(
+            session, ctx, doc_type_code=DocumentTypeCode.SALE_RETURN.value,
+            party_id=customer_id, lines=lines, warehouse_id=warehouse_id,
+        )
+        if original_document_id is not None:
+            doc.reversal_of_id = original_document_id
+        if approve:
+            self.documents.approve_document(session, ctx, doc.id)
+        return doc
+
+    def purchase_return(
+        self,
+        session: Session,
+        ctx: SecurityContext,
+        *,
+        supplier_id: int | None,
+        lines: list[LineInput],
+        original_document_id: int | None = None,
+        warehouse_id: int | None = None,
+        approve: bool = True,
+    ) -> Document:
+        """Return purchased goods to a supplier: stock goes out."""
+        doc = self.documents.create_document(
+            session, ctx, doc_type_code=DocumentTypeCode.PURCHASE_RETURN.value,
+            party_id=supplier_id, lines=lines, warehouse_id=warehouse_id,
+        )
+        if original_document_id is not None:
+            doc.reversal_of_id = original_document_id
+        if approve:
+            self.documents.approve_document(session, ctx, doc.id)
+        return doc
+
     def receive_payment(
         self,
         session: Session,

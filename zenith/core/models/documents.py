@@ -19,6 +19,7 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
+    UniqueConstraint,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -64,8 +65,17 @@ class DocumentStatus(Base):
 
 class Document(Base, TimestampMixin, SoftDeleteMixin):
     __tablename__ = "documents"
+    __table_args__ = (
+        # Document numbers are unique per type (guards against duplicates even
+        # under concurrency, not just in the UI).
+        UniqueConstraint("doc_type_code", "number", name="uq_document_type_number"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    # Optimistic-concurrency token: SQLAlchemy increments it on every UPDATE, so
+    # a stale in-memory copy cannot silently overwrite a newer one.
+    version_id: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    __mapper_args__ = {"version_id_col": version_id}
     business_id: Mapped[int | None] = mapped_column(
         ForeignKey("businesses.id"), nullable=True
     )

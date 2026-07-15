@@ -29,7 +29,9 @@ include = ["zenith*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+# The pytest-qt auto-plugin blocks on QApplication init in some headless
+# containers; the suite uses its own lightweight qapp/qtbot fixtures instead.
+addopts = "-q -p no:pytestqt"
 filterwarnings = ["ignore::DeprecationWarning"]
 
 [tool.setuptools.package-data]

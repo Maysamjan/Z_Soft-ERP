@@ -6,6 +6,11 @@ Every test runs against a fresh, isolated installation created under a pytest
 
 from __future__ import annotations
 
+import os
+
+# UI tests run Qt without a display; must be set before PyQt6 is imported.
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -75,3 +80,50 @@ def make_installation(tmp_path):
 @pytest.fixture
 def retail_install(make_installation) -> Installation:
     return make_installation("MOBILE_SHOP")
+
+
+@pytest.fixture(scope="session")
+def qapp():
+    """Session-wide QApplication for UI tests (headless offscreen platform)."""
+    from PyQt6.QtWidgets import QApplication
+
+    app = QApplication.instance() or QApplication([])
+    yield app
+
+
+@pytest.fixture
+def qtbot(qapp):
+    """Minimal qtbot shim (keeps widgets alive) so tests need no pytest-qt."""
+
+    class _QtBot:
+        def __init__(self) -> None:
+            self._widgets: list = []
+
+        def addWidget(self, widget) -> None:  # noqa: N802 (match pytest-qt API)
+            self._widgets.append(widget)
+
+    return _QtBot()
+
+
+@pytest.fixture
+def make_app_context(tmp_path):
+    """Build a real :class:`ApplicationContext` (as the GUI uses) + logged-in user."""
+    from zenith.app.bootstrap import bootstrap
+    from zenith.core.authentication import AuthService
+
+    created = []
+
+    def factory(profile_code: str = "MOBILE_SHOP"):
+        sub = tmp_path / f"ctx_{profile_code}"
+        sub.mkdir(parents=True, exist_ok=True)
+        inst = install_profile(sub, profile_code)
+        context = bootstrap(inst.paths)
+        with context.database.unit_of_work() as session:
+            context.security = AuthService().login(session, "admin", "admin123")
+        created.append(context)
+        return context
+
+    yield factory
+
+    for ctx in created:
+        ctx.database.dispose()

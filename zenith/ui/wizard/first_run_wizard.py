@@ -65,6 +65,12 @@ class _ProfilePage(QWizardPage):
         self.profile.clear()
         for definition in self._registry.by_category().get(category, []):
             self.profile.addItem(definition.display_name, definition.profile_code)
+        # Preselect the installer-chosen profile when available.
+        preselect = self.wizard().property("preselect_profile")
+        if preselect:
+            idx = self.profile.findData(preselect)
+            if idx >= 0:
+                self.profile.setCurrentIndex(idx)
 
 
 class _BusinessPage(QWizardPage):
@@ -103,6 +109,26 @@ class FirstRunWizard(QWizard):
             self.addPage(page)
 
         self._category.category.currentIndexChanged.connect(self._sync_category)
+        self._sync_category()
+        self._apply_install_config()
+
+    def _apply_install_config(self) -> None:
+        """Pre-fill the wizard from the installer-written config, if present."""
+        from zenith.app.install_config import read_install_config
+
+        config = read_install_config(self._paths)
+        if config is None:
+            return
+        if config.category:
+            idx = self._category.category.findData(config.category)
+            if idx >= 0:
+                self._category.category.setCurrentIndex(idx)
+        if config.language:
+            lang_idx = self._language.language.findData(config.language)
+            if lang_idx >= 0:
+                self._language.language.setCurrentIndex(lang_idx)
+        if config.profile_code:
+            self.setProperty("preselect_profile", config.profile_code)
         self._sync_category()
 
     def _sync_category(self) -> None:

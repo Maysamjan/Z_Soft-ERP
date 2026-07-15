@@ -1,0 +1,9 @@
+# Zenith Business ERP - runtime dependencies
+SQLAlchemy>=2.0,<3.0
+bcrypt>=4.0
+pydantic>=2.0,<3.0
+python-dateutil>=2.8
+PyQt6>=6.6
+
+# Packaging / build (dev only, but pinned here for reproducible installer builds)
+# pyinstaller>=6.0

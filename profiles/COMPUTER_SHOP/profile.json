@@ -1,0 +1,192 @@
+{
+  "profile_code": "COMPUTER_SHOP",
+  "display_name": "Computer Shop",
+  "display_name_fa": "کمپیوترفروشی",
+  "category": "retail",
+  "version": "1.0.0",
+  "dashboard": "retail",
+  "enabled_modules": [
+    "contacts",
+    "catalog",
+    "inventory",
+    "sales",
+    "purchases",
+    "payments",
+    "expenses",
+    "accounting",
+    "serial_tracking",
+    "warranty",
+    "variants"
+  ],
+  "default_units": [
+    "piece",
+    "package"
+  ],
+  "default_roles": [
+    "Administrator",
+    "Manager",
+    "Accountant",
+    "Cashier",
+    "Salesperson",
+    "Storekeeper"
+  ],
+  "database_migrations": [
+    "core",
+    "retail"
+  ],
+  "terminology": {},
+  "reports": [
+    "daily_sales",
+    "inventory",
+    "payments",
+    "expenses"
+  ],
+  "print_templates": [
+    "invoice_a4",
+    "receipt_80mm"
+  ],
+  "menus": [
+    {
+      "key": "dashboard",
+      "label": "Dashboard",
+      "label_fa": "داشبورد",
+      "module": "dashboard",
+      "icon": "home",
+      "order": 0
+    },
+    {
+      "key": "contacts",
+      "label": "Contacts",
+      "label_fa": "مخاطبین",
+      "module": "contacts",
+      "icon": "users",
+      "order": 10
+    },
+    {
+      "key": "catalog",
+      "label": "Items",
+      "label_fa": "اجناس",
+      "module": "catalog",
+      "icon": "box",
+      "order": 20
+    },
+    {
+      "key": "inventory",
+      "label": "Inventory",
+      "label_fa": "انبار",
+      "module": "inventory",
+      "icon": "warehouse",
+      "order": 30
+    },
+    {
+      "key": "variants",
+      "label": "Variants",
+      "label_fa": "انواع",
+      "module": "variants",
+      "icon": "grid",
+      "order": 34
+    },
+    {
+      "key": "serial_tracking",
+      "label": "Serials",
+      "label_fa": "سریال‌ها",
+      "module": "serial_tracking",
+      "icon": "hash",
+      "order": 36
+    },
+    {
+      "key": "warranty",
+      "label": "Warranty",
+      "label_fa": "گارنتی",
+      "module": "warranty",
+      "icon": "shield",
+      "order": 37
+    },
+    {
+      "key": "sales",
+      "label": "Sales",
+      "label_fa": "فروشات",
+      "module": "sales",
+      "icon": "cart",
+      "order": 40
+    },
+    {
+      "key": "purchases",
+      "label": "Purchases",
+      "label_fa": "خریداری",
+      "module": "purchases",
+      "icon": "truck",
+      "order": 50
+    },
+    {
+      "key": "payments",
+      "label": "Payments",
+      "label_fa": "پرداخت‌ها",
+      "module": "payments",
+      "icon": "wallet",
+      "order": 60
+    },
+    {
+      "key": "expenses",
+      "label": "Expenses",
+      "label_fa": "مصارف",
+      "module": "expenses",
+      "icon": "receipt",
+      "order": 70
+    },
+    {
+      "key": "accounting",
+      "label": "Accounting",
+      "label_fa": "حسابداری",
+      "module": "accounting",
+      "icon": "book",
+      "order": 75
+    },
+    {
+      "key": "reporting",
+      "label": "Reports",
+      "label_fa": "گزارشات",
+      "module": "reporting",
+      "icon": "bar-chart",
+      "order": 90
+    },
+    {
+      "key": "settings",
+      "label": "Settings",
+      "label_fa": "تنظیمات",
+      "module": "settings",
+      "icon": "settings",
+      "order": 95
+    }
+  ],
+  "default_settings": {
+    "locale.primary_language": "fa",
+    "locale.date_system": "solar_hijri",
+    "currency.primary": "AFN",
+    "ui.theme": "light",
+    "dashboard.type": "retail"
+  },
+  "seed_data": {
+    "warehouses": [
+      {
+        "code": "MAIN",
+        "name": "Main Store",
+        "is_default": true
+      }
+    ],
+    "accounts": [
+      {
+        "code": "CASH",
+        "name": "Cash Box",
+        "account_type": "CASH"
+      }
+    ],
+    "expense_categories": [
+      "Rent",
+      "Salaries",
+      "Utilities",
+      "Transport",
+      "Other"
+    ]
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "profile_code": "PRIVATE_UNIVERSITY",
+  "display_name": "Private University",
+  "display_name_fa": "پوهنتون خصوصی",
+  "category": "education",
+  "version": "1.0.0",
+  "dashboard": "education",
+  "enabled_modules": [
+    "contacts",
+    "education",
+    "students",
+    "classes",
+    "attendance",
+    "fees",
+    "exams",
+    "payments",
+    "expenses"
+  ],
+  "default_units": [
+    "semester",
+    "credit"
+  ],
+  "default_roles": [
+    "Administrator",
+    "Manager",
+    "Registrar",
+    "Teacher",
+    "Accountant"
+  ],
+  "database_migrations": [
+    "core",
+    "education"
+  ],
+  "terminology": {
+    "class": "Course",
+    "student": "Student"
+  },
+  "reports": [
+    "payments",
+    "expenses"
+  ],
+  "print_templates": [
+    "invoice_a4",
+    "receipt_80mm"
+  ],
+  "menus": [
+    {
+      "key": "dashboard",
+      "label": "Dashboard",
+      "label_fa": "داشبورد",
+      "module": "dashboard",
+      "icon": "home",
+      "order": 0
+    },
+    {
+      "key": "contacts",
+      "label": "Contacts",
+      "label_fa": "مخاطبین",
+      "module": "contacts",
+      "icon": "users",
+      "order": 10
+    },
+    {
+      "key": "education",
+      "label": "Education",
+      "label_fa": "آموزش",
+      "module": "education",
+      "icon": "graduation-cap",
+      "order": 20
+    },
+    {
+      "key": "students",
+      "label": "Students",
+      "label_fa": "شاگردان",
+      "module": "students",
+      "icon": "user-graduate",
+      "order": 21
+    },
+    {
+      "key": "classes",
+      "label": "Classes",
+      "label_fa": "صنف‌ها",
+      "module": "classes",
+      "icon": "chalkboard",
+      "order": 22
+    },
+    {
+      "key": "attendance",
+      "label": "Attendance",
+      "label_fa": "حاضری",
+      "module": "attendance",
+      "icon": "check-square",
+      "order": 23
+    },
+    {
+      "key": "fees",
+      "label": "Fees",
+      "label_fa": "فیس",
+      "module": "fees",
+      "icon": "coins",
+      "order": 24
+    },
+    {
+      "key": "exams",
+      "label": "Exams",
+      "label_fa": "امتحانات",
+      "module": "exams",
+      "icon": "file-text",
+      "order": 25
+    },
+    {
+      "key": "payments",
+      "label": "Payments",
+      "label_fa": "پرداخت‌ها",
+      "module": "payments",
+      "icon": "wallet",
+      "order": 60
+    },
+    {
+      "key": "expenses",
+      "label": "Expenses",
+      "label_fa": "مصارف",
+      "module": "expenses",
+      "icon": "receipt",
+      "order": 70
+    },
+    {
+      "key": "reporting",
+      "label": "Reports",
+      "label_fa": "گزارشات",
+      "module": "reporting",
+      "icon": "bar-chart",
+      "order": 90
+    },
+    {
+      "key": "settings",
+      "label": "Settings",
+      "label_fa": "تنظیمات",
+      "module": "settings",
+      "icon": "settings",
+      "order": 95
+    }
+  ],
+  "default_settings": {
+    "locale.primary_language": "fa",
+    "locale.date_system": "solar_hijri",
+    "currency.primary": "AFN",
+    "ui.theme": "light",
+    "dashboard.type": "education"
+  },
+  "seed_data": {
+    "warehouses": [],
+    "accounts": [
+      {
+        "code": "CASH",
+        "name": "Cash Box",
+        "account_type": "CASH"
+      }
+    ],
+    "expense_categories": [
+      "Rent",
+      "Salaries",
+      "Utilities",
+      "Transport",
+      "Other"
+    ]
+  }
+}

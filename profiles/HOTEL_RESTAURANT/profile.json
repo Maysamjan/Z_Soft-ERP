@@ -1,0 +1,182 @@
+{
+  "profile_code": "HOTEL_RESTAURANT",
+  "display_name": "Hotel with Restaurant",
+  "display_name_fa": "هوتل با رستوران",
+  "category": "food",
+  "version": "1.0.0",
+  "dashboard": "restaurant",
+  "enabled_modules": [
+    "contacts",
+    "catalog",
+    "inventory",
+    "restaurant",
+    "menu",
+    "tables",
+    "kitchen",
+    "recipes",
+    "payments",
+    "expenses"
+  ],
+  "default_units": [
+    "plate",
+    "cup",
+    "piece"
+  ],
+  "default_roles": [
+    "Administrator",
+    "Manager",
+    "Cashier",
+    "Receptionist"
+  ],
+  "database_migrations": [
+    "core",
+    "food"
+  ],
+  "terminology": {},
+  "reports": [
+    "daily_sales",
+    "inventory",
+    "payments",
+    "expenses"
+  ],
+  "print_templates": [
+    "invoice_a4",
+    "receipt_80mm"
+  ],
+  "menus": [
+    {
+      "key": "dashboard",
+      "label": "Dashboard",
+      "label_fa": "داشبورد",
+      "module": "dashboard",
+      "icon": "home",
+      "order": 0
+    },
+    {
+      "key": "contacts",
+      "label": "Contacts",
+      "label_fa": "مخاطبین",
+      "module": "contacts",
+      "icon": "users",
+      "order": 10
+    },
+    {
+      "key": "catalog",
+      "label": "Items",
+      "label_fa": "اجناس",
+      "module": "catalog",
+      "icon": "box",
+      "order": 20
+    },
+    {
+      "key": "inventory",
+      "label": "Inventory",
+      "label_fa": "انبار",
+      "module": "inventory",
+      "icon": "warehouse",
+      "order": 30
+    },
+    {
+      "key": "restaurant",
+      "label": "Restaurant",
+      "label_fa": "رستوران",
+      "module": "restaurant",
+      "icon": "utensils",
+      "order": 40
+    },
+    {
+      "key": "menu",
+      "label": "Menu",
+      "label_fa": "منو",
+      "module": "menu",
+      "icon": "menu",
+      "order": 41
+    },
+    {
+      "key": "tables",
+      "label": "Tables",
+      "label_fa": "میزها",
+      "module": "tables",
+      "icon": "table",
+      "order": 42
+    },
+    {
+      "key": "kitchen",
+      "label": "Kitchen",
+      "label_fa": "آشپزخانه",
+      "module": "kitchen",
+      "icon": "flame",
+      "order": 43
+    },
+    {
+      "key": "recipes",
+      "label": "Recipes",
+      "label_fa": "دستور غذا",
+      "module": "recipes",
+      "icon": "notebook",
+      "order": 44
+    },
+    {
+      "key": "payments",
+      "label": "Payments",
+      "label_fa": "پرداخت‌ها",
+      "module": "payments",
+      "icon": "wallet",
+      "order": 60
+    },
+    {
+      "key": "expenses",
+      "label": "Expenses",
+      "label_fa": "مصارف",
+      "module": "expenses",
+      "icon": "receipt",
+      "order": 70
+    },
+    {
+      "key": "reporting",
+      "label": "Reports",
+      "label_fa": "گزارشات",
+      "module": "reporting",
+      "icon": "bar-chart",
+      "order": 90
+    },
+    {
+      "key": "settings",
+      "label": "Settings",
+      "label_fa": "تنظیمات",
+      "module": "settings",
+      "icon": "settings",
+      "order": 95
+    }
+  ],
+  "default_settings": {
+    "locale.primary_language": "fa",
+    "locale.date_system": "solar_hijri",
+    "currency.primary": "AFN",
+    "ui.theme": "light",
+    "dashboard.type": "restaurant"
+  },
+  "seed_data": {
+    "warehouses": [
+      {
+        "code": "MAIN",
+        "name": "Main Store",
+        "is_default": true
+      }
+    ],
+    "accounts": [
+      {
+        "code": "CASH",
+        "name": "Cash Box",
+        "account_type": "CASH"
+      }
+    ],
+    "expense_categories": [
+      "Rent",
+      "Salaries",
+      "Utilities",
+      "Transport",
+      "Other"
+    ]
+  }
+}

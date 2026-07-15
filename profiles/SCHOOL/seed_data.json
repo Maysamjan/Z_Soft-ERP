@@ -1,0 +1,17 @@
+{
+  "warehouses": [],
+  "accounts": [
+    {
+      "code": "CASH",
+      "name": "Cash Box",
+      "account_type": "CASH"
+    }
+  ],
+  "expense_categories": [
+    "Rent",
+    "Salaries",
+    "Utilities",
+    "Transport",
+    "Other"
+  ]
+}

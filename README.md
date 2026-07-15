@@ -76,8 +76,11 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate   |   macOS/Linux: source .venv/bin/activate
 pip install -r requirements-dev.txt
 
-# Run the test suite
-pytest
+# One-time: install Qt system libs + deps (needed for headless UI tests)
+bash scripts/dev_setup.sh
+
+# Run the test suite (UI tests use the offscreen Qt platform)
+QT_QPA_PLATFORM=offscreen pytest
 
 # Headless: list profiles, set up an installation, inspect it
 python -m zenith.app.cli list-profiles
@@ -121,13 +124,19 @@ explicitly opts in during uninstall. See
 
 | Guide | Contents |
 |-------|----------|
+| [COMPLETION_GAP_ANALYSIS.md](docs/COMPLETION_GAP_ANALYSIS.md) | Verified audit: what's done / partial / missing |
+| [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) | Honest status; framework-level vs bespoke |
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layers, engines, patterns, data flow |
 | [DATABASE.md](docs/DATABASE.md) | Schema, party & document engines, money handling |
-| [PROFILE_DEVELOPMENT.md](docs/PROFILE_DEVELOPMENT.md) | Add a new business profile |
-| [MIGRATIONS.md](docs/MIGRATIONS.md) | Migration engine, ordering, updates |
-| [INSTALLATION.md](docs/INSTALLATION.md) | Install & first-run wizard |
-| [BACKUP_RESTORE.md](docs/BACKUP_RESTORE.md) | Backup, restore, safety rules |
-| [BUILD_RELEASE.md](docs/BUILD_RELEASE.md) | PyInstaller + Inno Setup release |
+| [BUSINESS_PROFILES.md](docs/BUSINESS_PROFILES.md) | All 31 profiles and their modules |
+| [PROFILE_DEVELOPMENT_GUIDE.md](docs/PROFILE_DEVELOPMENT_GUIDE.md) | Add a new business profile |
+| [MIGRATION_GUIDE.md](docs/MIGRATION_GUIDE.md) | Migration engine, ordering, updates |
+| [INSTALLATION_GUIDE.md](docs/INSTALLATION_GUIDE.md) | Install & first-run wizard |
+| [BACKUP_RESTORE_GUIDE.md](docs/BACKUP_RESTORE_GUIDE.md) | Backup, restore, safety rules |
+| [LICENSING_GUIDE.md](docs/LICENSING_GUIDE.md) | Trial/full licence, enforcement |
+| [TESTING_GUIDE.md](docs/TESTING_GUIDE.md) | Running & writing tests (incl. headless Qt) |
+| [BUILD_RELEASE_GUIDE.md](docs/BUILD_RELEASE_GUIDE.md) | PyInstaller + Inno Setup release |
+| [USER_GUIDE_ENGLISH.md](docs/USER_GUIDE_ENGLISH.md) · [USER_GUIDE_DARI.md](docs/USER_GUIDE_DARI.md) | End-user walkthroughs |
 
 ## License
 

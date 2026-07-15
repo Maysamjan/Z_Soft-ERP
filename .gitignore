@@ -24,6 +24,10 @@ Backups/
 Logs/
 Attachments/
 
+# Generated release/distribution artifacts (built on demand, not source)
+*.zip
+.zenith_session_setup.log
+
 # OS / editor
 .DS_Store
 Thumbs.db
